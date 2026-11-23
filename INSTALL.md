@@ -100,6 +100,7 @@ UUID=<uuid>  /mnt/data  ext4  defaults,noatime,nofail,x-systemd.device-timeout=1
 - **NTFS dan exFAT** tidak menyimpan izin Unix. NTFS dipasang dengan `ntfs-3g`, yang dipasang otomatis bila belum ada; exFAT dengan driver kernel. Keduanya memakai `uid`/`gid` user layanan, dengan izin folder 750 dan file 640.
 - **`nofail`:** server tetap bisa boot walau disk data lepas.
   - Saat boot, PM2 menunggu `storage` terpasang (drop-in `/etc/systemd/system/pm2-<user>.service.d/hybrid-parking-storage.conf`), tetapi tetap jalan bila disk gagal.
+  - Bila mount saat boot batal (mis. setelah listrik padam, fsck memulihkan journal disk data), drop-in yang sama memasang `storage` lagi sebelum PM2 start, paling lama 60 detik. Tanpa ini aplikasi menulis ke disk sistem di bawah titik mount.
   - Health check memberi peringatan bila `storage` tercatat di fstab tetapi tidak terpasang.
 - Aplikasi tetap memakai `storage/` seperti biasa. Monitor Server menampilkan sisa ruang disk data.
 

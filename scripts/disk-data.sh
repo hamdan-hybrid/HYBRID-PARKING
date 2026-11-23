@@ -165,13 +165,19 @@ dd_format() { # device → DD_FMT_PART, DD_FMT_UUID
 }
 
 # Saat boot PM2 (systemd pm2-<user>) menunggu storage terpasang; tetap jalan walau disk data gagal dipasang.
+# Wants/After saja tidak cukup: job mount bisa batal saat boot tanpa pesan gagal (terjadi setelah listrik padam: fsck
+# memulihkan journal disk data, device sempat hilang sesaat, mount tidak pernah dicoba) lalu aplikasi menulis ke disk
+# sistem di bawah titik mount. ExecStartPre (+ = sebagai root, - = gagal diabaikan) memasang storage beserta disk datanya
+# (RequiresMountsFor) sebelum PM2 start; paling lama 60 detik (TimeoutStartSec PM2 90 detik) agar aplikasi tetap jalan
+# bila disk rusak / dicabut. Path dengan spasi / karakter khusus tidak bisa ditulis apa adanya di ExecStartPre: dilewati.
 dd_pm2_after_mount() {
-  local unit dir f tmp
-  unit="$(systemd-escape -p --suffix=mount "$APP_DIR/storage")"
+  local unit dir f tmp st="$APP_DIR/storage" pasang=""
+  unit="$(systemd-escape -p --suffix=mount "$st")"
   dir="/etc/systemd/system/pm2-$APP_USER.service.d"; f="$dir/$HP_PM2_NAME-storage.conf"
+  dd_path_ok "$st" && printf -v pasang '\n[Service]\n# Mount storage yang batal saat boot (mis. setelah listrik padam) dipasang lagi sebelum PM2 start; gagal tetap lanjut.\nExecStartPre=-+/usr/bin/timeout 60 /usr/bin/systemctl start %s\n' "$st"
   tmp="$(mktemp)"
-  printf '[Unit]\n# Dibuat setup.sh %s: tunggu storage (disk data) terpasang sebelum aplikasi start.\nWants=%s\nAfter=%s\n' \
-    "$HP_PM2_NAME" "$unit" "$unit" >"$tmp"
+  printf '[Unit]\n# Dibuat setup.sh %s: tunggu storage (disk data) terpasang sebelum aplikasi start.\nWants=%s\nAfter=%s\n%s' \
+    "$HP_PM2_NAME" "$unit" "$unit" "$pasang" >"$tmp"
   if cmp -s "$tmp" "$f"; then rm -f "$tmp"
   else mkdir -p "$dir"; chmod 644 "$tmp"; mv -f "$tmp" "$f"; systemctl daemon-reload >>"$HP_LOG_FILE" 2>&1; fi
 }
