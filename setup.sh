@@ -10,6 +10,7 @@
 #       --izinkan-restart-server  (aturan sudoers agar tombol Restart/Shutdown di Monitor Server aktif)
 #       --tanpa-kunci             (file kode tidak dikunci & akses kode tidak dicatat, lihat scripts/kunci-kode.sh)
 #       --tanpa-perbarui-web      (tombol "Perbarui sistem" di Monitor Server tidak dipasang)
+#       --tanpa-hybrid-command    (menu HYBRID COMMAND tidak bisa dipakai untuk menghubungkan server ini)
 #       --disk-data DIR           (folder storage di disk lain pilihan sendiri; bawaan: hardisk terbesar dipilih otomatis)
 #       --tanpa-disk-data         (storage tetap di disk sistem, diingat untuk update berikutnya)
 #
@@ -32,7 +33,7 @@ PID_BARIS='^[[:space:]]*[1-9][0-9]*[[:space:]]*$'
 
 # ---------- Argumen ----------
 APP_DIR="$SELF_DIR"; OPT_PORT=""; OPT_HTTPS=""; OPT_DB=""; OPT_DOMAIN=""; OPT_USER=""; ADMIN_DEFAULTS=""
-YES=0; RESET_DB_PW=0; POWER_RULE=""; KUNCI=1; KUNCI_DIBUKA=0; PERBARUI=1; DISK_DATA=""
+YES=0; RESET_DB_PW=0; POWER_RULE=""; KUNCI=1; KUNCI_DIBUKA=0; PERBARUI=1; HYBRID_COMMAND=1; DISK_DATA=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --yes|-y) YES=1 ;;
@@ -47,9 +48,10 @@ while [ $# -gt 0 ]; do
     --izinkan-restart-server) POWER_RULE=yes ;;
     --tanpa-kunci) KUNCI=0 ;;
     --tanpa-perbarui-web) PERBARUI=0 ;;
+    --tanpa-hybrid-command) HYBRID_COMMAND=0 ;;
     --disk-data) DISK_DATA="$2"; [ "$DISK_DATA" = off ] && { echo "--disk-data butuh folder (untuk mematikan: --tanpa-disk-data)"; exit 1; }; shift ;;
     --tanpa-disk-data) DISK_DATA=off ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     *) echo "Opsi tidak dikenal: $1 (lihat --help)"; exit 1 ;;
   esac
   shift
@@ -643,6 +645,37 @@ else
   if visudo -cf "$tmp" >>"$HP_LOG_FILE" 2>&1; then
     cmp -s "$tmp" "$PERBARUI_RULE" || install -m 440 "$tmp" "$PERBARUI_RULE"
     step_end SUCCESS "$perbarui_note; tombol Perbarui sistem aktif (sumber $PERBARUI_REPO)"
+  else step_end FAILED "aturan sudoers tidak valid"; fi
+  rm -f "$tmp"
+fi
+
+# ---------- 20. Menu HYBRID COMMAND (menghubungkan server ini ke pusat) ----------
+# Di sini hanya skrip penghubung milik root yang disiapkan. Hybrid Agent baru dipasang saat Owner memasukkan kode pairing.
+# Gagal di tahap ini tidak memengaruhi aplikasi parkir. Lihat scripts/hybrid-command.sh.
+step_begin "HYBRID COMMAND"
+HC_BIN="/usr/local/sbin/$HP_PM2_NAME-hybrid-command"
+HC_RULE="/etc/sudoers.d/$HP_PM2_NAME-hybrid-command"
+HC_DIR="/usr/local/lib/$HP_PM2_NAME-hybrid-command"
+if [ "$HYBRID_COMMAND" -eq 0 ]; then
+  rm -f "$HC_RULE" "$HC_BIN" "$HC_DIR/install-agent.sh"; rmdir "$HC_DIR" 2>/dev/null
+  step_end SKIPPED "tidak dipasang (--tanpa-hybrid-command); Hybrid Agent yang sudah terpasang tidak dihapus"
+elif ! [[ "$HP_NODE_BIN" =~ ^/[A-Za-z0-9._/-]+$ && "$APP_PORT" =~ ^[0-9]{1,5}$ ]]; then
+  step_end "NEEDS ATTENTION" "lokasi Node.js atau port aplikasi tidak dikenali, penghubung tidak dipasang"
+else
+  install -d -m 755 -o root -g root "$HC_DIR"
+  hc_note="penghubung sudah terpasang"
+  tmp="$(mktemp "$HC_DIR/.install-agent.XXXXXX")"; cat "$SELF_DIR/scripts/install-agent.sh" >"$tmp"; chown root:root "$tmp"; chmod 755 "$tmp"
+  if cmp -s "$tmp" "$HC_DIR/install-agent.sh"; then rm -f "$tmp"; else mv -f "$tmp" "$HC_DIR/install-agent.sh"; hc_note="penghubung dipasang"; fi
+  tmp="$(mktemp "/usr/local/sbin/.$HP_PM2_NAME-hybrid-command.XXXXXX")"
+  sed -e "s#^NAMA='@@NAMA@@'#NAMA='$HP_PM2_NAME'#" -e "s#^ALAMAT='@@ALAMAT@@'#ALAMAT='http://127.0.0.1:$APP_PORT'#" \
+      -e "s#^NODE='@@NODE@@'#NODE='$HP_NODE_BIN'#" -e "s#^PEMASANG='@@PEMASANG@@'#PEMASANG='$HC_DIR/install-agent.sh'#" \
+      "$SELF_DIR/scripts/hybrid-command.sh" >"$tmp"
+  chown root:root "$tmp"; chmod 755 "$tmp"
+  if cmp -s "$tmp" "$HC_BIN"; then rm -f "$tmp"; else mv -f "$tmp" "$HC_BIN"; hc_note="penghubung dipasang"; fi
+  tmp="$(mktemp)"; printf '%s ALL=(root) NOPASSWD: %s ""\n' "$APP_USER" "$HC_BIN" >"$tmp"
+  if visudo -cf "$tmp" >>"$HP_LOG_FILE" 2>&1; then
+    cmp -s "$tmp" "$HC_RULE" || install -m 440 "$tmp" "$HC_RULE"
+    step_end SUCCESS "$hc_note; hubungkan lewat menu profil > HYBRID COMMAND (Owner)"
   else step_end FAILED "aturan sudoers tidak valid"; fi
   rm -f "$tmp"
 fi

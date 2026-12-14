@@ -1,0 +1,32 @@
+/* HYBRID COMMAND (menu profil Owner). Memakai panel, meta, dan tombol Monitor Server (server-monitor.css). */
+.hc-satu { display: grid; }
+.hc-page .srv-panel { gap: 18px; }
+.hc-badge { padding: 5px 12px; background: #eef1f6; color: #55617a; font-size: 12px; }
+.hc-form { display: grid; gap: 8px; }
+.hc-form label { color: var(--up-ink-2); font-size: 13px; font-weight: 600; }
+.hc-form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.hc-form input { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--up-line); border-radius: 12px; background: var(--up-field); color: var(--up-ink); font: 600 18px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.5px; text-transform: uppercase; }
+.hc-form input::placeholder { color: var(--up-ink-3); opacity: .65; }
+.hc-form input:focus { outline: 3px solid rgba(11,44,192,.2); border-color: var(--up-navy-700, #0b2cc0); }
+.hc-form .srv-btn { flex: 0 0 auto; min-height: 48px; padding: 0 22px; font-size: 14px; }
+.hc-error { margin: 0; color: #b42f2f; font-size: 12.5px; font-weight: 600; }
+.hc-note { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.hc-note i { flex: none; margin-top: 1px; font-size: 18px; }
+.hc-note.is-info { background: #edf2ff; color: #3d5fc4; }
+.hc-note.is-running i { animation: upd-spin 1s linear infinite; }
+.srv-page .hc-note.is-warn { background: #fff7e8; color: #8a5a00; }
+.hc-note.is-fail { background: #fdf1f1; color: #b42f2f; }
+.hc-kecil { margin: 0; color: var(--up-ink-3); font-size: 12.5px; line-height: 1.55; }
+.srv-kpis.hc-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.hc-facts b { font-size: 16px; overflow-wrap: anywhere; }
+.hc-perintah { display: block; padding: 12px 14px; border-radius: 10px; background: #0f1b33; color: #cfe0ff; font-size: 12.5px; overflow-wrap: anywhere; }
+.hc-langkah { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: hc; }
+.hc-langkah li { counter-increment: hc; display: flex; gap: 12px; align-items: flex-start; color: var(--up-ink-2); font-size: 13.5px; line-height: 1.55; }
+.hc-langkah li::before { content: counter(hc); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #eef3fb; color: var(--up-navy-700, #0b2cc0); font-size: 12px; font-weight: 700; }
+@media (max-width: 575px) {
+  .hc-form .srv-btn { flex: 1 1 100%; }
+  .hc-facts > div { grid-template-columns: minmax(0, 1fr); }
+  .srv-kpis.hc-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.hc-facts b { grid-column: 1; grid-row: auto; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .hc-note.is-running i { animation: none; } }

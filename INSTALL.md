@@ -70,6 +70,7 @@ Selebihnya otomatis. Setiap tahap tampil dengan status **SUCCESS / FAILED / SKIP
 14. **Opsional**: izin tombol Restart/Shutdown server di Monitor Server (`--izinkan-restart-server`).
 15. **Health check**, lalu ringkasan akhir.
 16. **Kunci kode** (lihat di bawah) dan **tombol Perbarui sistem** di Monitor Server (lihat "Perbarui sistem"; matikan dengan `--tanpa-perbarui-web`).
+17. **HYBRID COMMAND**: menyiapkan skrip penghubung untuk menu HYBRID COMMAND (lihat "HYBRID COMMAND"; matikan dengan `--tanpa-hybrid-command`). Tahap ini tidak memasang service apa pun.
 
 Installer aman dijalankan ulang. Tahap yang sudah benar ditandai SKIPPED.
 
@@ -220,6 +221,29 @@ Cara kerja:
 - `.env`: `SERVER_UPDATE=local` (hanya dari jaringan lokal lewat IP server) atau `SERVER_UPDATE=off` (tombol mati).
 
 Server yang dipasang sebelum fitur ini ada: update sekali secara manual (`sudo bash scripts/update.sh <paket-rilis.tar.gz>`), setelah itu tombolnya aktif.
+
+## HYBRID COMMAND (menghubungkan server ke pusat)
+
+Owner bisa menghubungkan server ini ke HYBRID COMMAND (https://command.hybridsys.id) tanpa terminal:
+
+1. Di HYBRID COMMAND: **Server Monitoring** → **Hubungkan server** → pilih lokasinya. Kode pairing tampil dan berlaku 30 menit.
+2. Di Hybrid Parking: menu profil → **HYBRID COMMAND** → masukkan kode → **Hubungkan** → password Owner.
+3. Tunggu sampai status berubah menjadi **Terhubung**. Pertama kali biasanya kurang dari satu menit, karena Hybrid Agent diunduh dan dipasang dulu.
+
+Arti status: **Terhubung**, **Terputus** (internet atau pusat bermasalah, disambung lagi otomatis), **Dicabut** (dicabut dari HYBRID COMMAND, masukkan kode baru), **Berhenti** (service mati, jalankan `sudo systemctl start hybrid-agent`).
+
+Cara kerja:
+- `setup.sh` memasang skrip milik root `/usr/local/sbin/hybrid-parking-hybrid-command` dan pemasang agent `/usr/local/lib/hybrid-parking-hybrid-command/install-agent.sh`, ditambah aturan sudoers `/etc/sudoers.d/hybrid-parking-hybrid-command` yang hanya mengizinkan skrip itu **tanpa argumen**. Kode pairing dikirim lewat stdin.
+- Hybrid Agent baru dipasang saat kode dimasukkan. Ia berjalan sebagai service `hybrid-agent` dengan user sendiri dan prioritas rendah. Program yang diunduh wajib bertanda tangan sah.
+- Aplikasi parkir tidak pernah menghubungi HYBRID COMMAND. Bila internet, pusat, atau agent mati, transaksi parkir tetap berjalan.
+- Yang dikirim: CPU, memori, disk, waktu menyala, versi dan keadaan aplikasi serta database, dan **omset per hari** (jenis pendapatan, metode bayar, jumlah transaksi, total). Nopol, data pelanggan, rincian transaksi, foto, dan password tidak dikirim.
+- Rekap omset hanya diberikan kepada Hybrid Agent di server ini, tidak bisa diminta dari LAN atau internet.
+- **CCTV** bisa ditonton dari HYBRID COMMAND. Video hanya dikirim selama ada yang menonton dan memakai jatah `CCTV_MAKS_PENONTON`. Alamat dan password kamera tidak dikirim.
+- **Aplikasi ini** bisa dibuka dari HYBRID COMMAND (tombol **Buka Hybrid Parking**) tanpa domain sendiri. Pengunjung tetap masuk dengan akun Hybrid Parking di server ini dan diperlakukan seperti pengunjung internet: kasir, gate, dan setup tertutup.
+- Log pemasangan: `/var/log/hybrid-parking/hybrid-command.log` · log agent: `sudo hybrid-agent logs`.
+- Memutus: cabut server di HYBRID COMMAND. Menghapus agent dari server: `sudo bash /usr/local/lib/hybrid-parking-hybrid-command/install-agent.sh --uninstall --purge`.
+
+Server yang dipasang sebelum fitur ini ada: jalankan **Perbarui sistem** sekali, setelah itu menunya bisa dipakai.
 
 ## Rollback instalasi / update
 

@@ -134,6 +134,20 @@ The **Perbarui sistem** card installs the latest release from GitHub (`package.j
 - `SERVER_UPDATE=local` limits the button to the local network through the server IP, `SERVER_UPDATE=off` disables it.
 - Installs from before this feature need one manual `sudo bash scripts/update.sh <package.tar.gz>`; afterwards the button works.
 
+## HYBRID COMMAND (Owner)
+
+Profile menu → **HYBRID COMMAND** connects this server to the central monitoring site (https://command.hybridsys.id) with a pairing code, and shows the connection state. Code: `hybrid-command.js` (API), `scripts/hybrid-command.sh` (root helper), `scripts/install-agent.sh` (copied unchanged from the HYBRID COMMAND project; `tests/hybrid-command.test.mjs` compares both files when that project is present).
+
+- **The app never talks to the central site.** Hybrid Agent does, as its own systemd service (`hybrid-agent`, own user, low CPU and I/O priority). Parking keeps working when the internet, the central site or the agent is down.
+- **State** comes from `/run/hybrid-agent/status.json`, written by the agent (world-readable, no credentials, removed when the service stops). An expired file is never shown as connected. `GET /api/hybrid-command` returns it, Owner only.
+- **Connecting** (`POST /api/hybrid-command/hubungkan`) needs the Owner password and CSRF. The app runs `sudo -n /usr/local/sbin/<name>-hybrid-command` and sends the code on stdin, so it never appears in the process list or the sudo log. The helper starts a transient systemd unit, runs the installer, and writes progress to `/var/lib/<name>-hybrid-command/status.json`.
+- **Hardening.** The helper, the installer and the central address are root-owned copies made by `setup.sh`; `/etc/sudoers.d/<name>-hybrid-command` allows that file only, no arguments. The app user cannot choose what runs as root. The downloaded agent must carry a valid Ed25519 signature, and it runs unprivileged.
+- **Revenue.** `GET /api/hybrid-command/omset?hari=N` (max 400) returns `tbl_pendapatan_harian` grouped by book date, income type and payment method: the same source as the dashboard and reports, without plates, customers or cashiers. It has no login; only Hybrid Agent on this machine may call it. The agent sends a random key in `x-hybrid-agent`, and the app compares it with the SHA-256 in `/run/hybrid-agent/status.json`, a folder only the agent can write. Requests from the LAN or through a proxy get 403 even with the right key.
+- **CCTV.** With the same key, the agent reads the camera list (`GET /api/hybrid-command/cctv`, names only, no camera address) and opens the video WebSocket (`/api/hybrid-command/cctv/<id>/ws`). Viewers from the central site count as internet viewers against `CCTV_MAKS_PENONTON` and are logged as `ditonton dari HYBRID COMMAND`.
+- **Opening the app remotely.** *Buka Hybrid Parking* on the central site reaches this app through the agent's outbound connection, without a domain or an open port here. The agent adds the same proxy headers as Cloudflare (`cf-connecting-ip`, `x-forwarded-proto`), so the app treats every such visitor as coming from the internet: cashier, gates and setup stay closed, and users still sign in with their account on this server.
+- **Setup option.** `--tanpa-hybrid-command` removes the helper; an agent that is already installed is left alone.
+- **Moving or disconnecting a server:** revoke it in HYBRID COMMAND, then enter a new code here.
+
 ## CCTV Monitor (Owner, Admin, Svp)
 
 Profile menu → **CCTV Monitor** (below Monitor Server) shows the cameras from the Devices menu as live video. Owner, Admin and Svp accounts can open it (`CCTV_PERAN` in `cctv.js`, checked on `/api/cctv` and again on the video WebSocket). It works through the domain / Cloudflare Tunnel too, so they can watch from anywhere. Camera and RTSP ports are never exposed to the internet.
