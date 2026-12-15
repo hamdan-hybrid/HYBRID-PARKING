@@ -1996,7 +1996,6 @@
   "Kode pairing": "配對代碼",
   "Kode pairing terdiri dari 12 huruf atau angka, misalnya ABCD-1234-EFGH": "配對代碼有 12 个字母抑是數字，親像 ABCD-1234-EFGH",
   "Kode pairing salah, sudah dipakai, atau kedaluwarsa. Buat kode baru di HYBRID COMMAND.": "配對代碼毋著、已經用過抑是過期。請佇 HYBRID COMMAND 產生新代碼。",
-  "Kondisi server dan omset per hari akan terlihat di HYBRID COMMAND oleh pengguna lokasi ini. Nopol dan data pelanggan tidak dikirim.": "這个所在的使用者會使佇 HYBRID COMMAND 看著伺服器的狀態佮逐工的收入。車牌佮人客資料袂送出去。",
   "Koneksi server ini": "這台伺服器的連線",
   "Kontak terakhir": "上尾聯絡",
   "Layanan penghubung di server ini berhenti. Nyalakan di server dengan perintah:": "這台伺服器的連線服務停止矣。請佇伺服器用這个指令啟動：",
@@ -2016,7 +2015,6 @@
   "Server gagal dihubungkan": "伺服器連線失敗",
   "Server ini belum siap dihubungkan. Perbarui sistem dulu, atau jalankan sekali di server: sudo bash setup.sh --yes": "這台伺服器猶袂當連線。請先更新系統，抑是佇伺服器執行一改：sudo bash setup.sh --yes",
   "Server ini sudah dicabut dari HYBRID COMMAND. Masukkan kode baru untuk menghubungkannya lagi.": "這台伺服器佇 HYBRID COMMAND 已經撤銷。輸入新代碼就會使閣連線。",
-  "Server ini sudah dipasangkan. Cabut dulu di HYBRID COMMAND bila ingin memindahkannya ke lokasi lain": "這台伺服器已經配對。若欲徙去別位，請先佇 HYBRID COMMAND 撤銷",
   "Server ini sudah terhubung sebelumnya. Kode tadi tidak dipakai.": "這台伺服器進前就連線矣。頭拄仔的代碼無用著。",
   "Server terhubung ke HYBRID COMMAND.": "伺服器已經連到 HYBRID COMMAND。",
   "Status HYBRID COMMAND tidak dapat dimuat": "HYBRID COMMAND 的狀態袂當載入",
@@ -2024,7 +2022,22 @@
   "Terputus": "斷線",
   "Transaksi parkir tetap berjalan walaupun koneksi ini terputus.": "就算這个連線斷去，停車交易照常進行。",
   "Untuk memindahkan server ini ke lokasi lain, cabut dulu di HYBRID COMMAND, lalu masukkan kode yang baru di sini.": "欲共這台伺服器徙去別位，請先佇 HYBRID COMMAND 撤銷，才閣佇遮輸入新代碼。",
-  "XXXX-XXXX-XXXX": "XXXX-XXXX-XXXX"
+  "XXXX-XXXX-XXXX": "XXXX-XXXX-XXXX",
+  "Akun HYBRID COMMAND yang memantau server ini.": "監看這台伺服器的 HYBRID COMMAND 帳號。",
+  "Akun yang terhubung": "已連線的帳號",
+  "Belum ada akun yang terhubung.": "猶無連線的帳號。",
+  "Daftar akun tampil setelah Hybrid Agent di server ini diperbarui. Menambahkan akun akan memperbaruinya sekaligus.": "這台伺服器的 Hybrid Agent 更新了後才會顯示帳號。加帳號的時陣會順紲更新。",
+  "Dipasangkan": "配對日期",
+  "HYBRID COMMAND sedang tidak bisa dihubungi. Coba lagi setelah statusnya Terhubung.": "這馬連袂著 HYBRID COMMAND。等狀態變做已連線才閣試。",
+  "Ia membuka Server Monitoring, menekan Hubungkan server, lalu mengisi nama lokasi ini.": "伊拍開 Server Monitoring，揤 Hubungkan server，閣輸入這个所在的名。",
+  "Kondisi server, omset, dan jumlah kendaraan akan terlihat di HYBRID COMMAND oleh pengguna lokasi ini. Nopol dan data pelanggan tidak dikirim.": "這个所在的使用者會使佇 HYBRID COMMAND 看著伺服器的狀態、收入佮車輛數量。車牌佮人客資料袂送出去。",
+  "Masukkan kode yang muncul di layarnya di sini. Kode berlaku 30 menit.": "共伊畫面頂的代碼輸入佇遮。代碼 30 分鐘內有效。",
+  "Orang yang akan ditambahkan masuk ke HYBRID COMMAND dengan nomor WhatsApp-nya.": "欲加入的人用家己的 WhatsApp 號碼登入 HYBRID COMMAND。",
+  "Pemilik kode ini bisa melihat kondisi server, omset, kendaraan per jam, dan CCTV lokasi ini di HYBRID COMMAND.": "這个代碼的主人會使佇 HYBRID COMMAND 看著這个所在的伺服器狀態、收入、逐點鐘的車輛佮 CCTV。",
+  "Permintaan dari halaman lain ditolak": "別頁來的要求袂接受",
+  "Tambah akun": "加帳號",
+  "Tambahkan": "加入",
+  "Tambahkan akun ini?": "欲加這个帳號無？"
  },
  "patterns": {
   "Serial number {0}": "序號 {0}",
@@ -2348,6 +2361,7 @@
   "Transaksi sampai pukul {0} esok harinya masih masuk tanggal buku hari ini. Pukul {1} semua kasir ditutup dan keluar otomatis.": "到隔工 {0} 進前的交易猶算今仔日的帳簿日期。{1} 所有收銀員自動結帳登出。",
   "Tutup harian otomatis · {0}": "自動日結 · {0}",
   "Transaksi mulai pukul {0} sudah masuk tanggal buku esok hari. Pukul {1} semua kasir ditutup dan keluar otomatis.": "{0} 以後的交易算明仔載的帳簿日期。{1} 所有收銀員自動結帳登出。",
-  "Nominal maksimal {0}": "金額上濟 {0}"
+  "Nominal maksimal {0}": "金額上濟 {0}",
+  "Akun {0} sudah terhubung ke server ini.": "帳號 {0} 已經連到這台伺服器。"
  }
 }

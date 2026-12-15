@@ -1996,7 +1996,6 @@
   "Kode pairing": "Pairing code",
   "Kode pairing terdiri dari 12 huruf atau angka, misalnya ABCD-1234-EFGH": "The pairing code has 12 letters or digits, for example ABCD-1234-EFGH",
   "Kode pairing salah, sudah dipakai, atau kedaluwarsa. Buat kode baru di HYBRID COMMAND.": "The pairing code is wrong, already used, or expired. Create a new code in HYBRID COMMAND.",
-  "Kondisi server dan omset per hari akan terlihat di HYBRID COMMAND oleh pengguna lokasi ini. Nopol dan data pelanggan tidak dikirim.": "The condition of this server and its daily revenue will be visible in HYBRID COMMAND to the users of this location. Plate numbers and customer data are not sent.",
   "Koneksi server ini": "This server's connection",
   "Kontak terakhir": "Last contact",
   "Layanan penghubung di server ini berhenti. Nyalakan di server dengan perintah:": "The connection service on this server has stopped. Start it on the server with this command:",
@@ -2016,7 +2015,6 @@
   "Server gagal dihubungkan": "The server could not be connected",
   "Server ini belum siap dihubungkan. Perbarui sistem dulu, atau jalankan sekali di server: sudo bash setup.sh --yes": "This server is not ready to be connected. Update the system first, or run once on the server: sudo bash setup.sh --yes",
   "Server ini sudah dicabut dari HYBRID COMMAND. Masukkan kode baru untuk menghubungkannya lagi.": "This server was revoked in HYBRID COMMAND. Enter a new code to connect it again.",
-  "Server ini sudah dipasangkan. Cabut dulu di HYBRID COMMAND bila ingin memindahkannya ke lokasi lain": "This server is already paired. Revoke it in HYBRID COMMAND first if you want to move it to another location",
   "Server ini sudah terhubung sebelumnya. Kode tadi tidak dipakai.": "This server was already connected. The code was not used.",
   "Server terhubung ke HYBRID COMMAND.": "The server is connected to HYBRID COMMAND.",
   "Status HYBRID COMMAND tidak dapat dimuat": "The HYBRID COMMAND status could not be loaded",
@@ -2024,7 +2022,22 @@
   "Terputus": "Disconnected",
   "Transaksi parkir tetap berjalan walaupun koneksi ini terputus.": "Parking transactions keep running even when this connection is down.",
   "Untuk memindahkan server ini ke lokasi lain, cabut dulu di HYBRID COMMAND, lalu masukkan kode yang baru di sini.": "To move this server to another location, revoke it in HYBRID COMMAND first, then enter the new code here.",
-  "XXXX-XXXX-XXXX": "XXXX-XXXX-XXXX"
+  "XXXX-XXXX-XXXX": "XXXX-XXXX-XXXX",
+  "Akun HYBRID COMMAND yang memantau server ini.": "HYBRID COMMAND accounts that monitor this server.",
+  "Akun yang terhubung": "Connected accounts",
+  "Belum ada akun yang terhubung.": "No account is connected yet.",
+  "Daftar akun tampil setelah Hybrid Agent di server ini diperbarui. Menambahkan akun akan memperbaruinya sekaligus.": "The account list appears after Hybrid Agent on this server is updated. Adding an account updates it as well.",
+  "Dipasangkan": "Paired",
+  "HYBRID COMMAND sedang tidak bisa dihubungi. Coba lagi setelah statusnya Terhubung.": "HYBRID COMMAND cannot be reached right now. Try again once the status is Connected.",
+  "Ia membuka Server Monitoring, menekan Hubungkan server, lalu mengisi nama lokasi ini.": "They open Server Monitoring, press Hubungkan server, and enter the name of this location.",
+  "Kondisi server, omset, dan jumlah kendaraan akan terlihat di HYBRID COMMAND oleh pengguna lokasi ini. Nopol dan data pelanggan tidak dikirim.": "The condition of this server, its revenue and its vehicle counts will be visible in HYBRID COMMAND to the users of this location. Plate numbers and customer data are not sent.",
+  "Masukkan kode yang muncul di layarnya di sini. Kode berlaku 30 menit.": "Enter the code shown on their screen here. The code is valid for 30 minutes.",
+  "Orang yang akan ditambahkan masuk ke HYBRID COMMAND dengan nomor WhatsApp-nya.": "The person to be added signs in to HYBRID COMMAND with their own WhatsApp number.",
+  "Pemilik kode ini bisa melihat kondisi server, omset, kendaraan per jam, dan CCTV lokasi ini di HYBRID COMMAND.": "The owner of this code will be able to see the server condition, revenue, hourly vehicle counts and CCTV of this location in HYBRID COMMAND.",
+  "Permintaan dari halaman lain ditolak": "Requests from another page are rejected",
+  "Tambah akun": "Add account",
+  "Tambahkan": "Add",
+  "Tambahkan akun ini?": "Add this account?"
  },
  "patterns": {
   "Serial number {0}": "Serial number {0}",
@@ -2348,6 +2361,7 @@
   "Transaksi sampai pukul {0} esok harinya masih masuk tanggal buku hari ini. Pukul {1} semua kasir ditutup dan keluar otomatis.": "Transactions until {0} the next day still count for today's book date. At {1} all cashiers are closed and logged out automatically.",
   "Tutup harian otomatis · {0}": "Automatic daily close · {0}",
   "Transaksi mulai pukul {0} sudah masuk tanggal buku esok hari. Pukul {1} semua kasir ditutup dan keluar otomatis.": "Transactions from {0} onward already count for tomorrow's book date. At {1} all cashiers are closed and logged out automatically.",
-  "Nominal maksimal {0}": "Maximum amount {0}"
+  "Nominal maksimal {0}": "Maximum amount {0}",
+  "Akun {0} sudah terhubung ke server ini.": "Account {0} is now connected to this server."
  }
 }

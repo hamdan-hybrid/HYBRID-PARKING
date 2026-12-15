@@ -15,6 +15,7 @@
 .hc-note.is-info { background: #edf2ff; color: #3d5fc4; }
 .hc-note.is-running i { animation: upd-spin 1s linear infinite; }
 .srv-page .hc-note.is-warn { background: #fff7e8; color: #8a5a00; }
+.hc-note.is-ok { background: #eaf7f0; color: #137a4c; }
 .hc-note.is-fail { background: #fdf1f1; color: #b42f2f; }
 .hc-kecil { margin: 0; color: var(--up-ink-3); font-size: 12.5px; line-height: 1.55; }
 .srv-kpis.hc-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
@@ -23,6 +24,17 @@
 .hc-langkah { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: hc; }
 .hc-langkah li { counter-increment: hc; display: flex; gap: 12px; align-items: flex-start; color: var(--up-ink-2); font-size: 13.5px; line-height: 1.55; }
 .hc-langkah li::before { content: counter(hc); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #eef3fb; color: var(--up-navy-700, #0b2cc0); font-size: 12px; font-weight: 700; }
+.hc-tambah { display: grid; gap: 16px; padding-top: 16px; border-top: 1px dashed var(--up-line); }
+.hc-batal { justify-self: start; padding: 6px 2px; border: 0; background: none; color: var(--up-ink-3); font-size: 13px; font-weight: 600; cursor: pointer; }
+.hc-batal:hover { color: var(--up-ink); }
+.hc-akun { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hc-akun li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border: 1px solid var(--up-line); border-radius: 12px; background: var(--up-field); }
+.hc-akun div { display: grid; flex: 1; min-width: 0; }
+.hc-akun b { color: var(--up-ink); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.hc-akun div span { color: var(--up-ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.hc-akun small { flex: none; color: var(--up-ink-3); font-size: 12px; text-align: right; }
+.hc-akun small time { display: block; color: var(--up-ink-2); font-weight: 600; }
+.hc-inisial { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #0a1a52, #0b2cc0); color: #fff; font-size: 13px; font-weight: 700; }
 @media (max-width: 575px) {
   .hc-form .srv-btn { flex: 1 1 100%; }
   .hc-facts > div { grid-template-columns: minmax(0, 1fr); }

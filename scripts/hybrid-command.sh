@@ -46,7 +46,7 @@ main() {
   esac
 }
 
-# Tahap 2: memasang Hybrid Agent (atau memakai yang sudah ada) lalu pairing.
+# Tahap 2: memasang atau memperbarui Hybrid Agent lalu pairing. Server yang sudah terhubung: menambahkan akun pembuat kode.
 jalan() {
   exec 9>"$STATE/kunci"
   flock -n 9 || return 3
@@ -63,12 +63,13 @@ jalan() {
   HYBRID_AGENT_CODE="$kode" HYBRID_AGENT_NODE="$NODE" timeout 600 bash "$PEMASANG" ${ALAMAT:+--app-url "$ALAMAT"} </dev/null 2>&1 9>&- \
     | sed -u 's/\x1b\[[0-9;]*m//g' | while IFS= read -r baris; do
         printf '%s\n' "$baris" | tee -a "$hasil" >>"$LOG"
-        case "$baris" in "==> Pairing") status pairing "Memeriksa kode pairing..." ;; "==> Menjalankan service") status layanan "Menyalakan penghubung..." ;; esac
+        case "$baris" in "==> Pairing") status pairing "Memeriksa kode pairing..." ;; "==> Menjalankan service") status layanan "Menyalakan penghubung..." ;; "==> Menambahkan akun") status pairing "Memeriksa kode pairing..." ;; esac
       done
   rc=${PIPESTATUS[0]}
   local pesan
   if [ "$rc" = 0 ]; then
-    if grep -q 'Pairing lama dipakai' "$hasil"; then status selesai "Server ini sudah terhubung sebelumnya. Kode tadi tidak dipakai."
+    if grep -q '^Akun ditambahkan: ' "$hasil"; then status selesai "Akun $(sed -n 's/^Akun ditambahkan: //p' "$hasil" | tail -n1) sudah terhubung ke server ini."
+    elif grep -q 'Pairing lama dipakai' "$hasil"; then status selesai "Server ini sudah terhubung sebelumnya. Kode tadi tidak dipakai."
     else status selesai "Server terhubung ke HYBRID COMMAND."; fi
   else
     # Alasan dari pusat (mis. kode salah) lebih berguna daripada pesan umum pemasang.

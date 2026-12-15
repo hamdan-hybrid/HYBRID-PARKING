@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installer Hybrid Agent untuk server parkir lokal (Ubuntu 24.04).
 #   sudo bash install-agent.sh                 pasang, atau perbarui tanpa mengubah pairing
-#   sudo bash install-agent.sh --code KODE     pasang tanpa pertanyaan
+#   sudo bash install-agent.sh --code KODE     pasang tanpa pertanyaan; bila sudah terhubung, menambahkan akun pembuat kode
 #   sudo bash install-agent.sh --app-url http://127.0.0.1:3005   bila Hybrid Parking tidak memakai port 3000-3003
 #   sudo bash install-agent.sh --uninstall     hapus agent (data pairing tetap disimpan; tambah --purge untuk menghapusnya)
 # Hanya memakai /opt/hybrid-agent, /etc/hybrid-agent, /var/lib/hybrid-agent, /usr/local/bin/hybrid-agent dan service hybrid-agent.
@@ -141,7 +141,7 @@ systemctl daemon-reload
 ok "Agent $VERSION terpasang"
 
 if [ -f "$STATE_DIR/credential.json" ] && ! grep -q '"revoked": *true' "$STATE_DIR/credential.json"; then
-  ok "Pairing lama dipakai"
+  ok "Pairing lama dipakai"; ADD_ACCOUNT="$CODE"
 else
   say "Pairing"
   if [ -z "$CODE" ]; then
@@ -151,12 +151,15 @@ else
   "$BIN" pair --code "$CODE" || die "Agent sudah terpasang tetapi belum dipasangkan. Buat kode baru, lalu jalankan installer ini lagi."
 fi
 
+ADD_ACCOUNT="${ADD_ACCOUNT:-}"
 say "Menjalankan service"
 systemctl enable "$SVC" >/dev/null 2>&1
 systemctl restart "$SVC"
 for _ in $(seq 1 10); do
   if systemctl is-active --quiet "$SVC" && "$BIN" status >"$TMP/status" 2>&1; then
-    sed 's/^/    /' "$TMP/status"; printf '\n\033[1;32mSelesai.\033[0m Server ini terhubung ke HYBRID COMMAND dan menyala otomatis saat boot.\n'
+    sed 's/^/    /' "$TMP/status"
+    if [ -n "$ADD_ACCOUNT" ]; then say "Menambahkan akun"; "$BIN" link --code "$ADD_ACCOUNT" || die "Akun belum ditambahkan. Server tetap terhubung seperti sebelumnya."; fi
+    printf '\n\033[1;32mSelesai.\033[0m Server ini terhubung ke HYBRID COMMAND dan menyala otomatis saat boot.\n'
     echo "Perintah: sudo hybrid-agent status | sudo hybrid-agent logs"; exit 0
   fi
   sleep 2
